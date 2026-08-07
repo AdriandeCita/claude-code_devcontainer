@@ -82,7 +82,8 @@ for domain in \
     "vscode.blob.core.windows.net" \
     "update.code.visualstudio.com" \
     "gitlab.com" \
-    "files.pythonhosted.org"; do
+    "files.pythonhosted.org" \
+    "nodejs.org"; do
     echo "Resolving $domain..."
     # Explicit +time/+tries so a dead resolver fails fast (~4s worst case
     # across 2 nameservers) instead of dig's default 5s*3tries per server.
