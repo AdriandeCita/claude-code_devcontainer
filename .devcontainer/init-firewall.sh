@@ -74,6 +74,7 @@ done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
 # "statsig.anthropic.com" \
 # "pypi.org" \ # matches files.pythonhosted.org
 for domain in \
+    "api.github.com" \
     "registry.npmjs.org" \
     "api.anthropic.com" \
     "sentry.io" \
@@ -115,7 +116,7 @@ for domain in \
             exit 1
         fi
         echo "Adding $ip for $domain"
-        ipset add allowed-domains "$ip"
+        ipset add -exist allowed-domains "$ip"
     done < <(echo "$ips")
 done
 
@@ -160,7 +161,7 @@ else
 fi
 
 # Verify GitHub API access
-if ! curl_err=$(curl --connect-timeout 5 https://api.github.com/zen 2>&1 >/dev/null); then
+if ! curl_err=$(curl --connect-timeout 20 https://api.github.com/zen 2>&1 >/dev/null); then
     echo "ERROR: Firewall verification failed - unable to reach https://api.github.com" >&2
     echo "ERROR: curl output:" >&2
     echo "$curl_err" | sed 's/^/    /' >&2
